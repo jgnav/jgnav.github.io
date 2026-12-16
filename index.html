@@ -8,7 +8,7 @@
   <meta name="author" content="Juan Gutiérrez">
   <meta name="description" content="Juan Gutiérrez — Ph.D. student in Computer Vision at UPM (GAPS). Self-supervised representation learning for image and video.">
 
-  <link rel="stylesheet" href="stylesheet.css?v=20261119j">
+  <link rel="stylesheet" href="stylesheet.css?v=20261216e">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -29,18 +29,16 @@
       <a href="#top" class="topbar-prompt">~/juan&nbsp;<span class="prompt-sign">$</span></a>
       <div class="topbar-links">
         <a href="#news"><span class="nav-hash">#</span> news</a>
-        <a href="#research"><span class="nav-hash">#</span> research</a>
+        <a href="#publications"><span class="nav-hash">#</span> publications</a>
         <a href="#service"><span class="nav-hash">#</span> service</a>
-        <a href="#talks"><span class="nav-hash">#</span> talks</a>
         <a href="#experience"><span class="nav-hash">#</span> experience</a>
         <a href="#teaching"><span class="nav-hash">#</span> teaching</a>
       </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Enable dark mode">
+        <span id="theme-toggle-icon" class="theme-toggle-icon" aria-hidden="true"></span>
+      </button>
     </div>
   </nav>
-
-  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Enable dark mode">
-    <span id="theme-toggle-icon" class="theme-toggle-icon" aria-hidden="true"></span>
-  </button>
 
   <main class="page" id="top">
 
@@ -75,289 +73,295 @@
     </header>
 
     <!-- ───────────── News ───────────── -->
-    <section class="section-header" id="news">
+    <section class="section" id="news">
       <h2 class="section-title"><a class="anchor" href="#news" aria-label="Link to this section">#</a> News</h2>
-      <ul class="entries news">
-        <li class="entry"><span class="news-date">[11/26]</span><span class="news-text">Our paper <strong><a href="https://arxiv.org/abs/2611.26187">Invertible Transport Between Sample-Only Distributions via Projected Characteristic Functions</a></strong> has been accepted at <a href="https://aaai.org/conference/aaai/aaai-27/"><strong>AAAI'27</strong></a>!</span></li>
-        <li class="entry"><span class="news-date">[10/26]</span><span class="news-text">Can a handful of annotated tokens steer a frozen ViT toward any concept, with no training at all? Yes: <strong><a href="panc/">PANC</a></strong> shows how, and it has been accepted at <a href="https://wacv.thecvf.com/"><strong>WACV'27</strong></a>!</span></li>
-        <li class="entry"><span class="news-date">[09/26]</span><span class="news-text">I am excited to start a <strong>research visit</strong> @<a href="https://www.surrey.ac.uk/centre-vision-speech-signal-processing"><strong>CVSSP</strong></a>, <strong>University of Surrey</strong>, hosted by <a href="https://www.surrey.ac.uk/people/sara-atito">Dr. Sara Atito</a>, to work on self-supervised visual representation learning.</span></li>
-        <li class="entry"><span class="news-date">[07/26]</span><span class="news-text">I am serving as reviewer @<a href="https://wacv.thecvf.com/"><strong>WACV'27</strong></a>.</span></li>
-        <li class="entry"><span class="news-date">[07/26]</span><span class="news-text">I am honored to be a <strong>Silver Reviewer</strong> @<a href="https://icml.cc/"><strong>ICML'26</strong></a>.</span></li>
-        <li class="entry"><span class="news-date">[05/26]</span><span class="news-text">Do AI pre-annotations make video labeling faster at the cost of human disagreement? <strong><a href="hitl/">Our study</a></strong> finds a 23% speed-up while they act mainly as editable scaffolds. Accepted at the <a href="https://pluralistic-alignment.github.io/"><strong>ICML'26 Workshop</strong></a>.</span></li>
-        <li class="entry"><span class="news-date">[05/26]</span><span class="news-text">I am serving as reviewer @<a href="https://neurips.cc/"><strong>NeurIPS'26</strong></a>.</span></li>
-        <li class="entry"><span class="news-date">[08/25]</span><span class="news-text">I am happy to join <a href="https://www.upm.es/"><strong>UPM</strong></a> as a <strong>Teaching Assistant</strong>.</span></li>
-        <li class="entry"><span class="news-date">[09/23]</span><span class="news-text">I am starting my <strong>Ph.D.</strong> @<a href="https://www.upm.es/"><strong>UPM</strong></a> under the supervision of <a href="https://jlblancoupm.github.io/">Dr. José Luis Blanco-Murillo</a>, and joining <a href="https://sigmacognition.ai/"><strong>Sigma Cognition</strong></a> as a <strong>Computer Vision Engineer</strong>.</span></li>
+      <ul class="timeline">
+        <li><span class="date">Nov 2026</span><span>Our paper <a href="https://arxiv.org/abs/2611.26187"><strong>Invertible Transport Between Sample-Only Distributions via Projected Characteristic Functions</strong></a> has been accepted at <a href="https://aaai.org/conference/aaai/aaai-27/"><strong>AAAI'27</strong></a>!</span></li>
+        <li><span class="date">Oct 2026</span><span>Can a handful of annotated tokens steer a frozen ViT toward any concept, with no training at all? Yes: <a href="panc/"><strong>PANC</strong></a> shows how, and it has been accepted at <a href="https://wacv.thecvf.com/"><strong>WACV'27</strong></a>!</span></li>
+        <li><span class="date">Sep 2026</span><span>I am excited to start a <strong>research visit</strong> @<a href="https://www.surrey.ac.uk/centre-vision-speech-signal-processing"><strong>CVSSP</strong></a>, <strong>University of Surrey</strong>, hosted by <a href="https://www.surrey.ac.uk/people/sara-atito">Dr. Sara Atito</a>, to work on self-supervised visual representation learning.</span></li>
+        <li><span class="date">Jul 2026</span><span>I am serving as reviewer @<a href="https://wacv.thecvf.com/"><strong>WACV'27</strong></a>.</span></li>
+        <li><span class="date">Jul 2026</span><span>I am honored to be a <strong>Silver Reviewer</strong> @<a href="https://icml.cc/"><strong>ICML'26</strong></a>.</span></li>
       </ul>
+      <details class="earlier">
+        <summary>earlier news</summary>
+        <ul class="timeline">
+          <li><span class="date">May 2026</span><span>Do AI pre-annotations make video labeling faster at the cost of human disagreement? <a href="hitl/"><strong>Our study</strong></a> finds a 23% speed-up while they act mainly as editable scaffolds. Accepted at the <a href="https://pluralistic-alignment.github.io/"><strong>ICML'26 Workshop</strong></a>.</span></li>
+          <li><span class="date">May 2026</span><span>I am serving as reviewer @<a href="https://neurips.cc/"><strong>NeurIPS'26</strong></a>.</span></li>
+          <li><span class="date">Aug 2025</span><span>I am happy to join <a href="https://www.upm.es/"><strong>UPM</strong></a> as a <strong>Teaching Assistant</strong>.</span></li>
+          <li><span class="date">Sep 2023</span><span>I am starting my <strong>Ph.D.</strong> @<a href="https://www.upm.es/"><strong>UPM</strong></a> under the supervision of <a href="https://jlblancoupm.github.io/">Dr. José Luis Blanco-Murillo</a>, and joining <a href="https://sigmacognition.ai/"><strong>Sigma Cognition</strong></a> as a <strong>Computer Vision Engineer</strong>.</span></li>
+        </ul>
+      </details>
     </section>
 
-    <!-- ───────────── Research ───────────── -->
-    <section class="section-header" id="research">
-      <h2 class="section-title"><a class="anchor" href="#research" aria-label="Link to this section">#</a> Research</h2>
-      <p>
-        I'm interested in the principles of self-supervised representation learning for image and video
-        foundation models, aiming to construct latent spaces that robustly encode semantics and
-        spatiotemporal dynamics. I leverage the geometry of the resulting feature manifold to analyze data
-        structure and propagate sparse relational supervision. Some papers are <span class="highlight">highlighted</span>.
-      </p>
-    </section>
+    <!-- ───────────── Publications ───────────── -->
+    <section class="section" id="publications">
+      <h2 class="section-title"><a class="anchor" href="#publications" aria-label="Link to this section">#</a> Publications</h2>
+      <p class="section-note">Some papers are <span class="highlight">highlighted</span>.</p>
 
-    <section class="papers">
+      <div class="papers">
 
-      <article class="paper highlighted">
-        <div class="paper-media">
-          <div class="one">
-            <img class="two" src="images/recoco_after.png?v=2" alt="">
-            <img src="images/recoco_before.png?v=2" alt="ReCoCo">
+        <article class="paper highlighted">
+          <div class="paper-media">
+            <div class="one">
+              <img class="two" src="images/recoco_after.png?v=2" alt="">
+              <img src="images/recoco_before.png?v=2" alt="ReCoCo">
+            </div>
           </div>
-        </div>
-        <div class="paper-info">
-          <a href="https://arxiv.org/abs/2611.24806" class="papertitle">ReCoCo: From Patches to Compositions for Visual Representation Learning</a>
-          <div class="paper-authors">
-            <strong>Juan Gutiérrez</strong>,
-            <a href="https://stootaghaj.github.io/">Saman Zadtootaghaj</a>,
-            <a href="https://jlblancoupm.github.io/">José Luis Blanco-Murillo</a>,
-            <a href="https://www.surrey.ac.uk/people/sara-atito">Sara Atito</a>
+          <div class="paper-info">
+            <a href="https://arxiv.org/abs/2611.24806" class="papertitle">ReCoCo: From Patches to Compositions for Visual Representation Learning</a>
+            <div class="paper-authors">
+              <strong>Juan Gutiérrez</strong>,
+              <a href="https://stootaghaj.github.io/">Saman Zadtootaghaj</a>,
+              <a href="https://jlblancoupm.github.io/">José Luis Blanco-Murillo</a>,
+              <a href="https://www.surrey.ac.uk/people/sara-atito">Sara Atito</a>
+            </div>
+            <div class="paper-venue"><em>arXiv</em>, 2026</div>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2611.24806">arXiv</a> |
+              <a href="data/recoco.bib" onclick="showBibtexModal('data/recoco.bib'); return false;">bib</a>
+            </div>
+            <p class="paper-desc">Region-level self-supervision over compositions of prototype predictions, for stronger dense features.</p>
           </div>
-          <div class="paper-venue"><em>arXiv</em>, 2026</div>
-          <div class="paper-links">
-            <a href="https://arxiv.org/abs/2611.24806">arXiv</a> |
-            <a href="javascript:void(0)" onclick="showBibtexModal('data/recoco.bib')">bib</a>
-          </div>
-          <p class="paper-desc">
-            Region-level self-supervision over compositions of prototype predictions, for stronger dense features.
-          </p>
-        </div>
-      </article>
+        </article>
 
-      <article class="paper highlighted">
-        <div class="paper-media">
-          <div class="one">
-            <img class="two" src="images/cwflow_after.png" alt="">
-            <img src="images/cwflow_before.png" alt="PCF transport: prior to data, and data to prior on hover">
+        <article class="paper highlighted">
+          <div class="paper-media">
+            <div class="one">
+              <img class="two" src="images/cwflow_after.png" alt="">
+              <img src="images/cwflow_before.png" alt="PCF transport: prior to data, and data to prior on hover">
+            </div>
           </div>
-        </div>
-        <div class="paper-info">
-          <a href="https://arxiv.org/abs/2611.26187" class="papertitle">Invertible Transport Between Sample-Only Distributions via Projected Characteristic Functions</a>
-          <div class="paper-authors">
-            <strong>Juan Gutiérrez</strong>,
-            <a href="https://vgutierrez2404.github.io/">Víctor Gutiérrez-García</a>,
-            <a href="https://jlblancoupm.github.io/">José Luis Blanco-Murillo</a>
+          <div class="paper-info">
+            <a href="https://arxiv.org/abs/2611.26187" class="papertitle">Invertible Transport Between Sample-Only Distributions via Projected Characteristic Functions</a>
+            <div class="paper-authors">
+              <strong>Juan Gutiérrez</strong>,
+              <a href="https://vgutierrez2404.github.io/">Víctor Gutiérrez-García</a>,
+              <a href="https://jlblancoupm.github.io/">José Luis Blanco-Murillo</a>
+            </div>
+            <div class="paper-venue"><em>AAAI</em>, 2027</div>
+            <div class="paper-links">
+              <a href="https://arxiv.org/abs/2611.26187">arXiv</a> |
+              <a href="data/cwflow.bib" onclick="showBibtexModal('data/cwflow.bib'); return false;">bib</a>
+            </div>
+            <p class="paper-desc">Invertible flows toward priors known only through samples, by matching projected characteristic functions.</p>
           </div>
-          <div class="paper-venue"><em>AAAI</em>, 2027</div>
-          <div class="paper-links">
-            <a href="https://arxiv.org/abs/2611.26187">arXiv</a> |
-            <a href="javascript:void(0)" onclick="showBibtexModal('data/cwflow.bib')">bib</a>
-          </div>
-          <p class="paper-desc">
-            Invertible flows toward priors known only through samples, by matching projected characteristic functions.
-          </p>
-        </div>
-      </article>
+        </article>
 
-      <article class="paper">
-        <div class="paper-media">
-          <div class="one">
-            <img class="two" src="images/panc_after.png" alt="">
-            <img src="images/panc_before.png" alt="PANC">
+        <article class="paper">
+          <div class="paper-media">
+            <div class="one">
+              <img class="two" src="images/panc_after.png" alt="">
+              <img src="images/panc_before.png" alt="PANC">
+            </div>
           </div>
-        </div>
-        <div class="paper-info">
-          <a href="panc/" class="papertitle">PANC: Prior-Aware Normalized Cut for Training-Free In-Context Segmentation</a>
-          <div class="paper-authors">
-            <strong>Juan Gutiérrez</strong>,
-            <a href="https://vgutierrez2404.github.io/">Víctor Gutiérrez-García</a>,
-            <a href="https://jlblancoupm.github.io/">José Luis Blanco-Murillo</a>
+          <div class="paper-info">
+            <a href="panc/" class="papertitle">PANC: Prior-Aware Normalized Cut for Training-Free In-Context Segmentation</a>
+            <div class="paper-authors">
+              <strong>Juan Gutiérrez</strong>,
+              <a href="https://vgutierrez2404.github.io/">Víctor Gutiérrez-García</a>,
+              <a href="https://jlblancoupm.github.io/">José Luis Blanco-Murillo</a>
+            </div>
+            <div class="paper-venue"><em>WACV</em>, 2027</div>
+            <div class="paper-links">
+              <a href="panc/">project page</a> |
+              <a href="https://arxiv.org/abs/2602.06912">arXiv</a> |
+              <a href="https://github.com/jgnav/PANC">code</a> |
+              <a href="data/panc.bib" onclick="showBibtexModal('data/panc.bib'); return false;">bib</a>
+            </div>
+            <p class="paper-desc">Training-free in-context segmentation that steers Normalized Cut with a few annotated tokens.</p>
           </div>
-          <div class="paper-venue"><em>WACV</em>, 2027</div>
-          <div class="paper-links">
-            <a href="panc/">project page</a> |
-            <a href="https://arxiv.org/abs/2602.06912">arXiv</a> |
-            <a href="https://github.com/jgnav/PANC">code</a> |
-            <a href="javascript:void(0)" onclick="showBibtexModal('data/panc.bib')">bib</a>
-          </div>
-          <p class="paper-desc">
-            Training-free in-context segmentation that steers Normalized Cut with a few annotated tokens.
-          </p>
-        </div>
-      </article>
+        </article>
 
-      <article class="paper">
-        <div class="paper-media">
-          <div class="one">
-            <img class="two" src="images/hitl_after.png" alt="">
-            <img src="images/hitl_before.png" alt="Pre-annotation study">
+        <article class="paper">
+          <div class="paper-media">
+            <div class="one">
+              <img class="two" src="images/hitl_after.png" alt="">
+              <img src="images/hitl_before.png" alt="Pre-annotation study">
+            </div>
           </div>
-        </div>
-        <div class="paper-info">
-          <a href="hitl/" class="papertitle">Does AI Assistance Preserve or Collapse Disagreement? A Study of Pre-Annotations in Ambiguous Video Labeling</a>
-          <div class="paper-authors">
-            <strong>Juan Gutiérrez</strong>,
-            <a href="https://vgutierrez2404.github.io/">Víctor Gutiérrez-García</a>,
-            <a href="https://jlblancoupm.github.io/">José Luis Blanco-Murillo</a>
+          <div class="paper-info">
+            <a href="hitl/" class="papertitle">Does AI Assistance Preserve or Collapse Disagreement? A Study of Pre-Annotations in Ambiguous Video Labeling</a>
+            <div class="paper-authors">
+              <strong>Juan Gutiérrez</strong>,
+              <a href="https://vgutierrez2404.github.io/">Víctor Gutiérrez-García</a>,
+              <a href="https://jlblancoupm.github.io/">José Luis Blanco-Murillo</a>
+            </div>
+            <div class="paper-venue"><em>ICML Workshop</em>, 2026</div>
+            <div class="paper-links">
+              <a href="hitl/">project page</a> |
+              <a href="https://openreview.net/forum?id=JxiOoHqbXl">OpenReview</a> |
+              <a href="data/hitl_poster.png">poster</a> |
+              <a href="data/hitl.bib" onclick="showBibtexModal('data/hitl.bib'); return false;">bib</a>
+            </div>
+            <p class="paper-desc">AI pre-annotations cut video labeling time by 23% and act mainly as editable scaffolds.</p>
           </div>
-          <div class="paper-venue"><em>ICML'26 Workshop</em></div>
-          <div class="paper-links">
-            <a href="hitl/">project page</a> |
-            <a href="https://openreview.net/forum?id=JxiOoHqbXl">OpenReview</a> |
-            <a href="data/hitl_poster.png">poster</a> |
-            <a href="javascript:void(0)" onclick="showBibtexModal('data/hitl.bib')">bib</a>
-          </div>
-          <p class="paper-desc">
-            AI pre-annotations cut video labeling time by 23% and act mainly as editable scaffolds.
-          </p>
-        </div>
-      </article>
+        </article>
 
-      <article class="paper">
-        <div class="paper-media">
-          <div class="one">
-            <img class="two" src="images/dcai_after.png" alt="">
-            <img src="images/dcai_before.png" alt="AI-boosted video annotation">
+        <article class="paper">
+          <div class="paper-media">
+            <div class="one">
+              <img class="two" src="images/dcai_after.png" alt="">
+              <img src="images/dcai_before.png" alt="AI-boosted video annotation">
+            </div>
           </div>
-        </div>
-        <div class="paper-info">
-          <a href="https://link.springer.com/chapter/10.1007/978-3-031-80946-0_1" class="papertitle">AI-Boosted Video Annotation: Exploring Pre-Labeling with Cross-Modalities</a>
-          <div class="paper-authors">
-            <strong>Juan Gutiérrez</strong>,
-            Ángel Mora Sánchez,
-            Silvia Rodríguez Jiménez,
-            <a href="https://jlblancoupm.github.io/">José Luis Blanco-Murillo</a>
+          <div class="paper-info">
+            <a href="https://link.springer.com/chapter/10.1007/978-3-031-80946-0_1" class="papertitle">AI-Boosted Video Annotation: Exploring Pre-Labeling with Cross-Modalities</a>
+            <div class="paper-authors">
+              <strong>Juan Gutiérrez</strong>,
+              Ángel Mora Sánchez,
+              Silvia Rodríguez Jiménez,
+              <a href="https://jlblancoupm.github.io/">José Luis Blanco-Murillo</a>
+            </div>
+            <div class="paper-venue"><em>Distributed Computing and Artificial Intelligence (DCAI)</em>, 2024 (Springer LNCS, 2025)</div>
+            <div class="paper-links">
+              <a href="https://link.springer.com/chapter/10.1007/978-3-031-80946-0_1">springer</a> |
+              <a href="data/dcai.bib" onclick="showBibtexModal('data/dcai.bib'); return false;">bib</a>
+            </div>
+            <p class="paper-desc">Pre-trained cross-modal models pre-annotate large video datasets in a human-in-the-loop workflow.</p>
           </div>
-          <div class="paper-venue"><em>Distributed Computing and Artificial Intelligence (DCAI)</em>, 2024 (Springer LNCS, 2025)</div>
-          <div class="paper-links">
-            <a href="https://link.springer.com/chapter/10.1007/978-3-031-80946-0_1">springer</a> |
-            <a href="javascript:void(0)" onclick="showBibtexModal('data/dcai.bib')">bib</a>
-          </div>
-          <p class="paper-desc">
-            Pre-trained cross-modal models pre-annotate large video datasets in a human-in-the-loop workflow.
-          </p>
-        </div>
-      </article>
+        </article>
 
-      <article class="paper">
-        <div class="paper-media">
-          <div class="one">
-            <img class="two" src="images/thesis_after.png" alt="">
-            <img src="images/thesis_before.png" alt="Master's thesis">
+        <article class="paper">
+          <div class="paper-media">
+            <div class="one">
+              <img class="two" src="images/thesis_after.png" alt="">
+              <img src="images/thesis_before.png" alt="Master's thesis">
+            </div>
           </div>
-        </div>
-        <div class="paper-info">
-          <a href="https://oa.upm.es/75341/" class="papertitle">A Study on the Development of a Video Annotation Support System Using an Image- and Text-Agnostic Model</a>
-          <div class="paper-authors"><strong>Juan Gutiérrez</strong></div>
-          <div class="paper-venue"><em>Master's Thesis</em>, UPM, 2023</div>
-          <div class="paper-links">
-            <a href="https://oa.upm.es/75341/">UPM archive</a> |
-            <a href="javascript:void(0)" onclick="showBibtexModal('data/masterthesis.bib')">bib</a>
+          <div class="paper-info">
+            <a href="https://oa.upm.es/75341/" class="papertitle">A Study on the Development of a Video Annotation Support System Using an Image- and Text-Agnostic Model</a>
+            <div class="paper-authors"><strong>Juan Gutiérrez</strong></div>
+            <div class="paper-venue"><em>Master's Thesis</em>, UPM, 2023</div>
+            <div class="paper-links">
+              <a href="https://oa.upm.es/75341/">UPM archive</a> |
+              <a href="data/masterthesis.bib" onclick="showBibtexModal('data/masterthesis.bib'); return false;">bib</a>
+            </div>
+            <p class="paper-desc">A CLIP-based human-in-the-loop system for faster video annotation.</p>
           </div>
-          <p class="paper-desc">
-            A CLIP-based human-in-the-loop system for faster video annotation.
-          </p>
-        </div>
-      </article>
+        </article>
 
-    </section>
+      </div>
 
-    <!-- ───────────── Research › Short papers ───────────── -->
-    <section class="subsection" id="short-papers">
-      <h3 class="entries-group"><a class="anchor" href="#short-papers" aria-label="Link to this section">##</a> Short Papers</h3>
+      <h3 class="subsection-title" id="short-papers"><a class="anchor" href="#short-papers" aria-label="Link to this section">##</a> Short Papers</h3>
       <ul class="entries">
-        <li class="entry">
-          <a class="entry-title" href="https://arxiv.org/abs/2507.02530">Open-Source System for Multilingual Translation and Cloned Speech Synthesis</a>
-          <div class="entry-meta"><em>Forum Acusticum / Euronoise 2025</em>, Málaga, Spain</div>
+        <li>
+          <a class="item-title" href="https://arxiv.org/abs/2507.02530">Open-Source System for Multilingual Translation and Cloned Speech Synthesis</a>
+          <div class="item-meta">Forum Acusticum / Euronoise 2025, Málaga, Spain</div>
         </li>
-        <li class="entry">
-          <a class="entry-title" href="https://www.min-eng.com/comminution25/drafts/session2/asbjornsson.pdf">Data Integration and Analytics of Cone Crusher Responses</a>
-          <div class="entry-meta"><em>14th International Comminution Symposium (Comminution '25)</em>, Cape Town, 2025</div>
+        <li>
+          <a class="item-title" href="https://www.min-eng.com/comminution25/drafts/session2/asbjornsson.pdf">Data Integration and Analytics of Cone Crusher Responses</a>
+          <div class="item-meta">14th International Comminution Symposium (Comminution '25), Cape Town, 2025</div>
         </li>
       </ul>
     </section>
 
-    <!-- ───────────── Academic service ───────────── -->
-    <section class="section-header" id="service">
-      <h2 class="section-title"><a class="anchor" href="#service" aria-label="Link to this section">#</a> Academic Service</h2>
-      <ul class="entries">
-        <li class="entry"><span class="entry-title">Reviewer:</span> <a href="https://icml.cc/">ICML 2026</a>, <a href="https://neurips.cc/">NeurIPS 2026</a>, <a href="https://wacv.thecvf.com/">WACV 2027</a></li>
-      </ul>
-    </section>
-
-    <!-- ───────────── Talks ───────────── -->
-    <section class="section-header" id="talks">
-      <h2 class="section-title"><a class="anchor" href="#talks" aria-label="Link to this section">#</a> Talks</h2>
-      <ul class="entries">
-        <li class="entry">
-          <span class="entry-title">Text-Based Video Retrieval through Hierarchical Content Representation</span>
-          <div class="entry-meta">Great Talks @ Teleco, 2025, Madrid, Spain</div>
-        </li>
-        <li class="entry">
-          <span class="entry-title">Using Agnostic Models on Image and Text to Support Video Annotation</span>
-          <div class="entry-meta">AIAI 2023, León, Spain</div>
-        </li>
-      </ul>
+    <!-- ───────────── Service & talks ───────────── -->
+    <section class="section" id="service">
+      <h2 class="section-title"><a class="anchor" href="#service" aria-label="Link to this section">#</a> Service &amp; Talks</h2>
+      <div class="columns">
+        <div>
+          <h3 class="subsection-title" id="reviewing"><a class="anchor" href="#reviewing" aria-label="Link to this section">##</a> Reviewing</h3>
+          <ul class="entries">
+            <li><a href="https://icml.cc/">ICML 2026</a> <span class="item-meta">(Silver Reviewer)</span></li>
+            <li><a href="https://neurips.cc/">NeurIPS 2026</a></li>
+            <li><a href="https://wacv.thecvf.com/">WACV 2027</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="subsection-title" id="talks"><a class="anchor" href="#talks" aria-label="Link to this section">##</a> Talks</h3>
+          <ul class="entries">
+            <li>
+              <span class="item-title">Text-Based Video Retrieval through Hierarchical Content Representation</span>
+              <div class="item-meta">Great Talks @ Teleco, Madrid, 2025</div>
+            </li>
+            <li>
+              <span class="item-title">Using Agnostic Models on Image and Text to Support Video Annotation</span>
+              <div class="item-meta">AIAI 2023, León, Spain</div>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- ───────────── Work experience ───────────── -->
-    <section class="section-header" id="experience">
-      <h2 class="section-title"><a class="anchor" href="#experience" aria-label="Link to this section">#</a> Work Experience</h2>
-      <ul class="entries">
-        <li class="entry job">
-          <div class="job-head"><span class="entry-title">Teaching Assistant</span><span class="job-dates">Aug 2025 – Present</span></div>
-          <div class="entry-meta">Department of Signals, Systems and Radiocommunications, <a href="https://www.upm.es/">UPM</a>, Madrid</div>
+    <section class="section" id="experience">
+      <h2 class="section-title"><a class="anchor" href="#experience" aria-label="Link to this section">#</a> Experience</h2>
+      <ul class="timeline wide">
+        <li>
+          <span class="date">Sep 2026 – now</span>
+          <div>
+            <div class="item-title">Research Intern</div>
+            <div class="item-meta"><a href="https://www.surrey.ac.uk/centre-vision-speech-signal-processing">CVSSP</a>, University of Surrey, Guildford, UK</div>
+          </div>
         </li>
-        <li class="entry job">
-          <div class="job-head"><span class="entry-title">Computer Vision Engineer</span><span class="job-dates">Sep 2023 – Aug 2025</span></div>
-          <div class="entry-meta"><a href="https://sigmacognition.ai/">Sigma Cognition S.L.</a>, Madrid</div>
+        <li>
+          <span class="date">Aug 2025 – now</span>
+          <div>
+            <div class="item-title">Teaching Assistant</div>
+            <div class="item-meta">Department of Signals, Systems and Radiocommunications, <a href="https://www.upm.es/">UPM</a>, Madrid</div>
+          </div>
         </li>
-        <li class="entry job">
-          <div class="job-head"><span class="entry-title">Applied Researcher</span><span class="job-dates">May 2024 – Aug 2025</span></div>
-          <div class="entry-meta"><a href="https://www.fundetel.etsit.upm.es/">FUNDETEL</a> at UPM, Madrid</div>
+        <li>
+          <span class="date">May 2024 – Aug 2025</span>
+          <div>
+            <div class="item-title">Applied Researcher</div>
+            <div class="item-meta"><a href="https://www.fundetel.etsit.upm.es/">FUNDETEL</a> at UPM, Madrid</div>
+          </div>
+        </li>
+        <li>
+          <span class="date">Sep 2023 – Aug 2025</span>
+          <div>
+            <div class="item-title">Computer Vision Engineer</div>
+            <div class="item-meta"><a href="https://sigmacognition.ai/">Sigma Cognition S.L.</a>, Madrid</div>
+          </div>
         </li>
       </ul>
     </section>
 
     <!-- ───────────── Teaching ───────────── -->
-    <section class="section-header" id="teaching">
+    <section class="section" id="teaching">
       <h2 class="section-title"><a class="anchor" href="#teaching" aria-label="Link to this section">#</a> Teaching</h2>
-
-      <div class="group">
-        <h3 class="entries-group" id="courses"><a class="anchor" href="#courses" aria-label="Link to this section">##</a> Courses</h3>
-        <div class="group-body">
+      <div class="columns">
+        <div>
+          <h3 class="subsection-title" id="courses"><a class="anchor" href="#courses" aria-label="Link to this section">##</a> Courses</h3>
           <ul class="entries">
-            <li class="entry">
-              <span class="entry-title">Design of Communications Systems and Equipment</span>
-              <div class="entry-meta">M.S in Signal Theory and Communications, UPM · 2025–26, 2026–27</div>
+            <li>
+              <span class="item-title">Design of Communications Systems and Equipment</span>
+              <div class="item-meta">M.S. in Signal Theory and Communications, UPM · 2025–26, 2026–27</div>
             </li>
-            <li class="entry">
-              <span class="entry-title">Computing and Visualization Tools</span>
-              <div class="entry-meta">B.S in Telecommunication Engineering, UPM · 2025–26, 2026–27</div>
+            <li>
+              <span class="item-title">Computing and Visualization Tools</span>
+              <div class="item-meta">B.S. in Telecommunication Engineering, UPM · 2025–26, 2026–27</div>
             </li>
           </ul>
         </div>
-      </div>
-
-      <div class="group">
-        <h3 class="entries-group" id="supervision"><a class="anchor" href="#supervision" aria-label="Link to this section">##</a> Supervision</h3>
-        <div class="group-body">
-          <div class="subgroup">
-            <h4 class="entries-subgroup" id="supervision-ms"><a class="anchor" href="#supervision-ms" aria-label="Link to this section">###</a> M.S</h4>
-            <ul class="entries">
-              <li class="entry"><span class="entry-title">Analysis of crossmodal representation and understanding of actions using CLIP</span></li>
-              <li class="entry"><a class="entry-title" href="https://oa.upm.es/87977/">Development of a mass search tool for digital assets based on cross-modal representations</a></li>
-            </ul>
-          </div>
-          <div class="subgroup">
-            <h4 class="entries-subgroup" id="supervision-bs"><a class="anchor" href="#supervision-bs" aria-label="Link to this section">###</a> B.S</h4>
-            <ul class="entries">
-              <li class="entry"><a class="entry-title" href="https://oa.upm.es/83613/">Development of a proof of concept for AI-supported video annotation</a></li>
-              <li class="entry"><span class="entry-title">Development and evaluation of a video summary generation system using multimodal models</span></li>
-            </ul>
-          </div>
+        <div>
+          <h3 class="subsection-title" id="supervision"><a class="anchor" href="#supervision" aria-label="Link to this section">##</a> Supervision</h3>
+          <ul class="entries">
+            <li>
+              <span class="item-title">Analysis of crossmodal representation and understanding of actions using CLIP</span>
+              <div class="item-meta">M.S. thesis</div>
+            </li>
+            <li>
+              <a class="item-title" href="https://oa.upm.es/87977/">Development of a mass search tool for digital assets based on cross-modal representations</a>
+              <div class="item-meta">M.S. thesis</div>
+            </li>
+            <li>
+              <a class="item-title" href="https://oa.upm.es/83613/">Development of a proof of concept for AI-supported video annotation</a>
+              <div class="item-meta">B.S. thesis</div>
+            </li>
+            <li>
+              <span class="item-title">Development and evaluation of a video summary generation system using multimodal models</span>
+              <div class="item-meta">B.S. thesis</div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- ───────────── Footer ───────────── -->
     <footer class="site-footer">
-      <p>Last update: November 2026</p>
+      <p>Last update: December 2026</p>
       <div class="footer-banner">
         <img src="images/freak-banner.jpg" alt="Decorative retro computing banner" class="footer-banner-image"
           loading="lazy" onerror="this.closest('.footer-banner').style.display='none'">
@@ -365,6 +369,8 @@
     </footer>
 
   </main>
+
+
 
   <!-- BibTeX Modal -->
   <div id="bibtex-overlay" class="bibtex-overlay">
@@ -453,12 +459,6 @@
       if (e.key === 'Escape') closeBibtexModal();
     });
 
-    // Show the top bar once the header has scrolled out of view
-    const topbar = document.querySelector('.topbar');
-    new IntersectionObserver(([entry]) => {
-      topbar.classList.toggle('visible', !entry.isIntersecting);
-    }, { rootMargin: '-60px 0px 0px 0px' }).observe(document.querySelector('.bio'));
-
     // Highlight the current section in the top bar
     const navLinks = document.querySelectorAll('.topbar-links a');
     const observer = new IntersectionObserver(entries => {
@@ -468,9 +468,38 @@
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
     navLinks.forEach(a => {
-      const href = a.getAttribute('href');
-      const target = href.startsWith('#') ? document.querySelector(href) : null;
+      const target = document.querySelector(a.getAttribute('href'));
       if (target) observer.observe(target);
+    });
+    document.querySelector('.topbar-prompt').addEventListener('click', () => {
+      navLinks.forEach(a => a.classList.remove('active'));
+    });
+
+    // Top-bar links scroll to their section without adding "#section" to the URL.
+    // Otherwise, after following a link and pressing Back, the browser can jump
+    // to that #section instead of where the reader was.
+    document.querySelectorAll('.topbar-prompt, .topbar-links a').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        if (target.id === 'top') window.scrollTo({ top: 0 });
+        else target.scrollIntoView();
+      });
+    });
+
+    // Back / reload glide smoothly back down to where the reader left.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const scrollKey = 'scroll:' + location.pathname;
+    window.addEventListener('pagehide', () => {
+      try { sessionStorage.setItem(scrollKey, String(window.scrollY)); } catch (e) {}
+    });
+    window.addEventListener('load', () => {
+      const nav = performance.getEntriesByType('navigation')[0];
+      if (!nav || (nav.type !== 'back_forward' && nav.type !== 'reload')) return;
+      let y = null;
+      try { y = sessionStorage.getItem(scrollKey); } catch (e) {}
+      if (y !== null) window.scrollTo({ top: Number(y), behavior: 'smooth' });
     });
 
     // Tap a paper on touch screens to toggle its "after" image

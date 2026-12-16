@@ -2,7 +2,11 @@
    Programmer touches: syntax-coloured symbols (# headings, $ prompt, › bullets),
    monospace chrome and headings, dotted rules, $ whoami + blinking _,
    clickable # section anchors, and the retro PC banner at the bottom.
-   Fonts: the visitor's own system fonts (no web fonts are downloaded). */
+   Layout: one readable column, a sticky bar, and every list (news, papers,
+   experience, talks) laid out as "label column + content" so it scans fast.
+   Fonts: the visitor's own system fonts (no web fonts are downloaded).
+   The --bg / --text / --accent / --font-* variables and .paper-authors /
+   .paper-venue are also used by the paper pages (panc/paper.html, hitl/). */
 
 :root {
   --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
@@ -11,16 +15,17 @@
   --bg: #ffffff;
   --bg-subtle: #f6f8fa;
   --border: #d0d7de;
+  --line: #e4e8ec;              /* thin separators between items */
   --rule: #afb8c1;              /* dotted rules */
   --text: #1f2328;
   --text-muted: #59636e;
   --accent: #0969da;            /* links */
   --accent-hover: #0550ae;
-  --highlight-bg: #ffffd0;          /* jonbarron.info */
+  --highlight-bg: #ffffd0;      /* jonbarron.info */
 
   /* syntax colours */
-  --syn-hash: #8250df;          /* # headings, * active */
-  --syn-prompt: #1a7f37;        /* $ */
+  --syn-hash: #8250df;          /* # headings */
+  --syn-prompt: #1a7f37;        /* $, dates */
   --syn-bullet: #8c959f;        /* › bullets */
   --cursor: #1f2328;
 
@@ -31,6 +36,7 @@ body.dark-mode {
   --bg: #282828;
   --bg-subtle: #32302f;
   --border: #504945;
+  --line: #3c3836;
   --rule: #665c54;
   --text: #ebdbb2;
   --text-muted: #a89984;
@@ -111,21 +117,19 @@ strong {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 840px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 0 8px;
+  padding: 0 24px;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
-/* ───────────── Top bar ───────────── */
+/* ───────────── Top bar (always visible) ───────────── */
 
 .topbar {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   z-index: 100;
-  transform: translateY(-100%);
-  transition: transform 0.25s ease;
   background: var(--topbar-bg);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -133,18 +137,14 @@ strong {
   font-family: var(--font-mono);
 }
 
-.topbar.visible {
-  transform: translateY(0);
-}
-
 .topbar-inner {
-  max-width: 840px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 0 64px 0 24px;
-  height: 50px;
+  padding: 0 24px;
+  height: 52px;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
 }
 
 .topbar-prompt {
@@ -166,9 +166,10 @@ strong {
 
 .topbar-links {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   flex: 1 1 auto;
   min-width: 0;
+  justify-content: flex-end;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -199,15 +200,12 @@ strong {
 }
 
 .theme-toggle {
-  position: fixed;
-  top: 6px;
-  right: 16px;
-  z-index: 200;
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -224,8 +222,8 @@ strong {
 .theme-toggle-icon,
 .theme-toggle-icon svg {
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 /* ───────────── Bio ───────────── */
@@ -239,7 +237,6 @@ strong {
 
 .bio-text {
   width: 60%;
-  padding: 0 16px;
 }
 
 .bio-photo {
@@ -261,10 +258,7 @@ strong {
 .terminal {
   display: table;
   margin: 0 auto;
-}
-
-.terminal .name {
-  text-align: left;
+  font-family: var(--font-mono);
 }
 
 .hero-cmd {
@@ -273,10 +267,9 @@ strong {
   color: var(--text);
 }
 
-
 .name {
   margin: 0;
-  text-align: center;
+  text-align: left;
   font-weight: 700;
   font-size: 32px;
   line-height: 1.2;
@@ -295,16 +288,6 @@ strong {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cursor {
-    animation: none;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 .hero-email {
   margin-top: 4px;
   text-align: center;
@@ -314,9 +297,14 @@ strong {
   color: var(--text-muted);
 }
 
+.hero-email,
+.bio-links {
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
 .bio-desc {
   margin: 18px 0 14px;
-  line-height: 1.6;
 }
 
 .bio-links {
@@ -334,17 +322,17 @@ strong {
 
 /* ───────────── Sections ───────────── */
 
-.section-header {
-  padding: 40px 16px 0;
+.section {
+  padding-top: 40px;
 }
 
 .section-title {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--text);
 }
@@ -354,6 +342,12 @@ strong {
   flex: 1 1 auto;
   border-bottom: 2px dotted var(--rule);
   transform: translateY(-6px);
+}
+
+.section-note {
+  margin: -6px 0 10px;
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
 .anchor {
@@ -367,50 +361,118 @@ strong {
   opacity: 0.7;
 }
 
-.section-header > p {
-  line-height: 1.6;
+.subsection-title {
+  margin: 28px 0 8px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .highlight {
   background-color: var(--highlight-bg);
-  padding: 0 2px;
+  padding: 0 3px;
 }
 
-/* ───────────── Papers ───────────── */
+/* ───────────── Dated lists: news, experience, talks ───────────── */
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  column-gap: 16px;
+  padding: 5px 0;
+}
+
+.timeline .date {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--syn-prompt);
+  padding-top: 2px;
+  white-space: nowrap;
+}
+
+.timeline.wide li {
+  grid-template-columns: 150px minmax(0, 1fr);
+}
+
+.item-title {
+  font-weight: 600;
+}
+
+span.item-title,
+div.item-title {
+  color: var(--text);
+}
+
+.item-meta {
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+
+.earlier {
+  margin-top: 4px;
+}
+
+.earlier summary {
+  width: fit-content;
+  padding: 4px 0;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.earlier summary::-webkit-details-marker {
+  display: none;
+}
+
+.earlier summary::before {
+  content: '› ';
+  color: var(--syn-bullet);
+}
+
+.earlier[open] summary::before {
+  content: '⌄ ';
+}
+
+.earlier summary:hover {
+  color: var(--text);
+}
+
+/* ───────────── Papers (jonbarron.info format) ─────────────
+   thumbnail | title / authors / venue / links, then a one-line description */
 
 .papers {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 16px 0 0;
 }
 
 .paper {
   display: grid;
-  grid-template-columns: 192px minmax(0, 1fr);
+  grid-template-columns: 160px minmax(0, 1fr);
+  column-gap: 20px;
   align-items: center;
+  padding: 16px;
 }
 
 .paper.highlighted {
   background-color: var(--highlight-bg);
 }
 
-.paper-media {
-  padding: 16px;
-}
-
 .paper-info {
-  padding: 14px 16px 14px 8px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
-.papertitle,
-.entry-title {
-  font-weight: 600;
-}
-
-span.entry-title {
-  color: var(--text);
+.papertitle {
+  font-weight: 700;
 }
 
 .paper-authors {
@@ -431,23 +493,13 @@ span.entry-title {
   color: var(--text);
 }
 
-.entry-meta {
-  color: var(--text-muted);
-}
-
-.entry-meta strong {
-  color: var(--text);
-}
-
 .paper-links {
-  margin-top: 6px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-muted);
+  font-size: 14.5px;
 }
 
 .paper-desc {
-  margin-top: 8px;
+  margin-top: 10px;
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -487,149 +539,52 @@ span.entry-title {
   opacity: 1;
 }
 
-/* ───────────── Entries (short papers, service, talks, teaching) ───────────── */
+/* Other papers: plain bulleted list */
 
 .entries {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }
 
-.entry {
+.entries li {
   position: relative;
-  padding: 0 0 0 20px;
-  line-height: 1.45;
+  padding: 4px 0 4px 20px;
 }
 
-.entry::before {
+.entries li::before {
   content: '›';
   position: absolute;
   left: 4px;
-  top: 0;
   font-family: var(--font-mono);
   color: var(--syn-bullet);
 }
 
-.entries.news {
-  gap: 7px;
+/* ───────────── Two columns: teaching, service & talks ───────────── */
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 40px;
 }
 
-.news .entry {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.news-date {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--syn-prompt);
-}
-
-.news-text strong {
-  font-weight: 700;
-}
-
-.entry-meta {
-  margin-top: 2px;
-  font-size: 14.5px;
-}
-
-.entry .paper-links {
-  margin-top: 6px;
-}
-
-.job-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  column-gap: 16px;
-}
-
-.job-dates {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.subsection {
-  padding: 28px 16px 0 36px;     /* ## level: one step (20px) in from # */
-}
-
-.group {
-  padding-left: 20px;            /* ## level inside a section */
-}
-
-.group + .group {
-  margin-top: 24px;
-}
-
-.entries-group {
-  margin: 0 0 10px;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.group-body {
-  margin: 0;
-  padding: 0;
-}
-
-.subgroup {
-  padding-left: 20px;
-}
-
-.subgroup .entries {
-  gap: 2px;
-}
-
-.subgroup + .subgroup {
-  margin-top: 12px;
-}
-
-.entries-subgroup {
-  margin: 0 0 4px;
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-
-/* ───────────── Monospace elements ───────────── */
-
-.terminal,
-.hero-email,
-.bio-links,
-.site-footer {
-  font-family: var(--font-mono);
-}
-
-.hero-email,
-.bio-links {
-  font-size: 14px;
+.columns .subsection-title {
+  margin-top: 0;
 }
 
 /* ───────────── Footer ───────────── */
 
 .site-footer {
   margin-top: auto;
-  padding-top: 40px;
+  padding-top: 48px;
+  font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text-muted);
 }
 
 .site-footer p {
   margin: 0;
-  padding: 18px 16px;
+  padding: 18px 0;
   border-top: 2px dotted var(--rule);
   text-align: right;
 }
@@ -740,16 +695,38 @@ span.entry-title {
   border-color: var(--syn-prompt);
 }
 
+/* ───────────── Reduced motion ───────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 /* ───────────── Small screens ───────────── */
+
+
+@media (max-width: 720px) {
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
 
 @media (max-width: 640px) {
   .page {
-    padding: 0;
+    padding: 0 16px;
+    font-size: 15px;
   }
 
   .topbar-inner {
-    padding: 0 62px 0 16px;
-    gap: 10px;
+    padding: 0 12px 0 16px;
+    gap: 8px;
+    height: 50px;
   }
 
   .topbar-prompt {
@@ -757,15 +734,43 @@ span.entry-title {
   }
 
   .topbar-links {
+    justify-content: flex-start;
     -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
     mask-image: linear-gradient(to right, #000 85%, transparent);
     padding-right: 24px;
   }
 
+  .topbar-links a {
+    padding: 4px 6px;
+    font-size: 13px;
+  }
+
+  /* Photo on top, centred; name and text below */
   .bio {
     flex-direction: column-reverse;
     gap: 14px;
     padding: 24px 0 0;
+  }
+
+  .bio-text {
+    width: 100%;
+  }
+
+  .bio-photo {
+    width: 100%;
+    padding: 0;
+  }
+
+  .bio-photo img {
+    width: 160px;
+  }
+
+  .name {
+    font-size: 26px;
+  }
+
+  .bio-desc {
+    margin: 16px 0 12px;
   }
 
   .bio-links {
@@ -776,54 +781,39 @@ span.entry-title {
     margin: 0 0.5em;
   }
 
-  .bio-desc {
-    margin: 16px 0 12px;
-  }
-
-  .bio-text {
-    width: 100%;
-  }
-
-  .bio-photo {
-    width: 100%;
-    padding: 0 16px;
-    text-align: center;
-  }
-
-  .bio-photo img {
-    width: 160px;
-    margin: 0 auto;
-  }
-
-  .name {
-    font-size: 26px;
-  }
-
-  .section-header {
-    padding-top: 28px;
+  .section {
+    padding-top: 32px;
   }
 
   .section-title {
-    font-size: 19px;
+    font-size: 18px;
+  }
+
+  /* Dates above the text, so the text uses the full width */
+  .timeline li,
+  .timeline.wide li {
+    display: block;
+    padding: 6px 0;
+  }
+
+  .timeline .date {
+    display: block;
+    font-size: 12px;
   }
 
   /* Papers: small thumbnail beside title/authors/venue/links,
      description spans the full width underneath. */
-  .papers {
-    gap: 4px;
-  }
-
   .paper {
     grid-template-columns: 84px minmax(0, 1fr);
     column-gap: 12px;
     align-items: start;
-    padding: 14px 16px;
+    padding: 14px 8px;
   }
 
   .paper-media {
     grid-column: 1;
     grid-row: 1 / span 4;
-    padding: 2px 0 0;
+    padding-top: 2px;
   }
 
   .paper-info {
@@ -836,7 +826,6 @@ span.entry-title {
 
   .paper-info > .paper-desc {
     grid-column: 1 / -1;
-    margin-top: 10px;
   }
 
   .papertitle {
@@ -844,7 +833,8 @@ span.entry-title {
   }
 
   .paper-venue,
-  .paper-authors {
+  .paper-authors,
+  .paper-links {
     font-size: 14px;
   }
 
@@ -853,43 +843,17 @@ span.entry-title {
     white-space: normal;
   }
 
+  .paper-desc {
+    font-size: 14.5px;
+  }
+
   .one {
     width: 84px;
     height: 84px;
   }
 
-  /* Work experience: dates always on their own line under the role. */
-  .job-head {
-    display: block;
-  }
-
-  .job-dates {
-    display: block;
-    margin-top: 1px;
-    font-size: 12px;
-  }
-
-  /* News: date above the text, so the text uses the full width. */
-  .news .entry {
-    display: block;
-  }
-
-  .news-date {
-    display: block;
-    font-size: 12px;
-  }
-
-  .entry-meta {
+  .item-meta {
     font-size: 14px;
-  }
-
-  .subsection {
-    padding: 24px 16px 0 32px;
-  }
-
-  .group,
-  .subgroup {
-    padding-left: 16px;
   }
 
   .site-footer p {
